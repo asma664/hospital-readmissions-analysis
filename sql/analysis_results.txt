@@ -1,0 +1,65 @@
+-- Q1. Data quality: how many hospital-condition rows have a usable ERR?
+ total_rows  rows_with_err  pct_missing
+      18330          11720         36.1
+
+-- Q2. Headline KPIs
+ hospitals  pct_at_risk  national_avg_err  excess_readmissions_at_worse_hospitals
+      2804         83.3            0.9995                                  9477.0
+
+-- Q3. Which conditions drive excess readmissions?
+           Condition  hospitals_measured  avg_err  pct_worse_than_expected  avg_predicted_rate_pct  excess_readmissions
+       Heart Failure                2621   1.0014                     48.9                   19.38               4856.0
+           Pneumonia                2715   1.0015                     46.8                   15.60               4525.0
+  Heart Attack (AMI)                1736   1.0018                     49.7                   13.42               1130.0
+                COPD                2323   1.0011                     47.2                   18.00               1072.0
+        CABG Surgery                 878   1.0018                     49.9                   10.68                341.0
+Hip/Knee Replacement                1447   1.0040                     47.9                    5.49                321.0
+
+-- Q4. Does overall CMS star rating line up with readmission performance?
+ stars  hospitals  avg_err  pct_at_risk
+   1.0        169   1.0453         98.2
+   2.0        565   1.0231         94.7
+   3.0        836   1.0057         89.0
+   4.0        755   0.9859         80.5
+   5.0        287   0.9642         70.0
+
+-- Q5. Patient experience (HCAHPS summary stars) vs readmissions
+ pt_exp_stars  hospitals  avg_err  pct_at_risk
+          1.0         87   1.0387         96.6
+          2.0        620   1.0123         93.1
+          3.0       1232   1.0011         87.5
+          4.0        616   0.9826         73.1
+          5.0         55   0.9456         43.6
+
+-- Q6. Ownership type
+Ownership Group  hospitals  avg_err  avg_stars
+     For-profit        539   1.0131       2.78
+     Government        384   1.0012       2.88
+     Non-profit       1820   0.9976       3.32
+          Other         61   0.9266       3.68
+
+-- Q7. States with the highest share of at-risk hospitals (min 20 hospitals)
+State    Region  Hospitals  pct_at_risk  avg_err
+   FL     South        162         93.8    1.022
+   NJ Northeast         61         93.4    1.029
+   IL   Midwest        108         92.6    1.019
+   CT Northeast         25         92.0    1.000
+   AR     South         37         91.9    0.995
+   WV     South         22         90.9    1.007
+   MA Northeast         52         90.4    1.028
+   AL     South         62         90.3    1.010
+   MD     South         41         90.2    0.986
+   MS     South         50         90.0    1.011
+
+-- Q8. North Carolina snapshot (home market)
+                       Facility Name     City/Town  CMS Star Rating  avg_err  conditions_worse  excess_readmissions
+     CAPE FEAR VALLEY MEDICAL CENTER  FAYETTEVILLE              2.0   1.0170               4.0                 25.9
+           ECU HEALTH MEDICAL CENTER    GREENVILLE              2.0   1.1065               5.0                 18.7
+    CAROMONT REGIONAL MEDICAL CENTER      GASTONIA              4.0   1.0776               5.0                 17.1
+           CARTERET GENERAL HOSPITAL MOREHEAD CITY              2.0   1.0591               5.0                 10.1
+SOUTHEASTERN REGIONAL MEDICAL CENTER     LUMBERTON              2.0   1.0246               3.0                  7.5
+               WILSON MEDICAL CENTER        WILSON              1.0   1.0268               3.0                  6.9
+                     UNC HEALTH NASH   ROCKY MOUNT              4.0   1.0099               3.0                  6.8
+             ATRIUM HEALTH PINEVILLE     CHARLOTTE              3.0   1.0055               4.0                  5.7
+            ONSLOW MEMORIAL HOSPITAL  JACKSONVILLE              1.0   1.0320               2.0                  5.2
+                     JOHNSTON HEALTH    SMITHFIELD              4.0   1.0183               3.0                  4.9
